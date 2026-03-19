@@ -1,0 +1,103 @@
+// Online Javascript Editor for free
+// Write, Edit and Run your Javascript code using JS Online Compiler
+async function process1(){
+ try {
+   await new Promise(resolve => setTimeout(resolve, 4000));
+   return {
+     status: 'success',
+     msg: 'process1 completed'
+   }
+  
+ } catch (error) {
+   return {
+     status: 'failed',
+     error: error.message
+   }
+ }
+}
+
+async function process2(){
+ try {
+   await new Promise(resolve => setTimeout(resolve, 2000));
+   return {
+     status: 'success',
+     msg: 'process2 completed'
+   }
+  
+ } catch (error) {
+   return {
+     status: 'failed',
+     error: error.message
+   }
+ }
+}
+
+
+async function process3(){
+ try {
+   await new Promise(resolve => setTimeout(resolve, 3000));
+   return {
+     status: 'success',
+     msg: 'process3 completed'
+   }
+ } catch (error) {
+   return {
+     status: 'failed',
+     error: error.message
+   }
+ }
+}
+
+async function process4(){
+ try {
+   await new Promise(resolve => setTimeout(resolve, 500));
+   throw new Error('process4 failed');
+  
+ } catch (error) {
+   throw error;
+ }
+}
+async function main(){
+    const functions=[process1,process2,process3,process4];
+    for(const f of functions){
+        try{
+            const result=await f();
+            if(result.status === "success"){
+                console.log(`${f.name}:${result.msg}`)
+            }else {
+                 console.log(`${f.name}:${result.msg}failed:${
+                result.error}`)
+            }
+            
+        }catch(e){
+            console.log(`error is in ${f.name} with msg:${e.message}`);
+        }
+        
+    }
+    
+}
+
+
+main();
+//optimised approach
+async function main(){
+    const functions=[process1,process2,process3,process4];
+    const results =await Promise.allSettled(functions.map((m)=>m() ));
+    console.log(result);
+    results.map((m,i)=>{
+        const name=functions[i].name;
+        if(m.status==="fulfilled"){
+            console.log(`${name}: ${m.value.msg}`)
+        }else{
+            console.log(`${name}: ${m.reason}`);
+        }
+        
+        
+    })
+   
+    
+}
+use promised it will execute in parallel so api becomes fast
+
+
+
